@@ -64,9 +64,8 @@
          (pop-to-buffer source))))
     (message "C-c C-c: return to shell, C-c C-k: cancel")))
 
-;; Keep history available after reassigning M-p to output browsing.
 (define-key shell-mode-map (kbd "C-<up>") #'comint-previous-input)
 (define-key shell-mode-map (kbd "M-s") #'my-shell-sudo)
 (define-key shell-mode-map (kbd "M-l") #'my-shell-directory)
-(define-key shell-mode-map (kbd "M-p") #'my-shell-output)
+(define-key shell-mode-map (kbd "C-c p") #'my-shell-output)
 (define-key shell-mode-map (kbd "M-e") #'my-shell-edit)
