@@ -5,6 +5,7 @@ default:
 zsh:
     @command -v zsh >/dev/null || { echo "缺少必需命令 zsh" >&2; exit 1; }
     @zsh -fn rc.d/rc.zsh
+    @zsh -fn rc.d/login.zsh
     @zsh -fn bin/env
 
 # 检查必需的 Git
@@ -36,6 +37,15 @@ check: oh-my-zsh
 install: (oh-my-zsh "install")
     #!/usr/bin/env zsh
     set -eu
+    login_target=${ZDOTDIR:-$HOME}/.zlogin
+    login_profile=$PWD/rc.d/login.zsh
+    if [[ ! -s $login_target && ! -L $login_target ]]; then
+        print -r -- "source ${(q)login_profile}" >> "$login_target"
+        print -r -- "已更新 $login_target"
+    else
+        print -r -- "保留已有的 $login_target，请按需引入 $login_profile"
+    fi
+
     target=${ZDOTDIR:-$HOME}/.zshrc
     profile=$PWD/rc.d/rc.zsh
     # Quote the absolute path so spaces and shell metacharacters survive sourcing.
