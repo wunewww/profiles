@@ -26,7 +26,6 @@ wunewww 的 Unix dotfiles。
 | shell-mode 快捷键 | 操作 |
 | --- | --- |
 | M-s | 给当前输入加 sudo 前缀 |
-| M-l | 在另一窗口用 Dired 浏览当前目录 |
 | C-c p | 用 View 模式浏览上一条命令的输出，按 q 退出。M-p / M-n 浏览上一条 / 下一条历史命令 |
 | M-e | 单独编辑当前输入，C-c C-c 放回命令行但不执行，C-c C-k 取消 |
 

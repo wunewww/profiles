@@ -14,10 +14,6 @@
     (insert "sudo "))
   (goto-char (point-max)))
 
-(defun my-shell-directory ()
-  (interactive)
-  (dired-other-window default-directory))
-
 (defun my-shell-output ()
   "Browse the last command's output without submitting the current input."
   (interactive)
@@ -66,6 +62,5 @@
 
 (define-key shell-mode-map (kbd "C-<up>") #'comint-previous-input)
 (define-key shell-mode-map (kbd "M-s") #'my-shell-sudo)
-(define-key shell-mode-map (kbd "M-l") #'my-shell-directory)
 (define-key shell-mode-map (kbd "C-c p") #'my-shell-output)
 (define-key shell-mode-map (kbd "M-e") #'my-shell-edit)
