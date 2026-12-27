@@ -19,4 +19,15 @@ wunewww 的 Unix dotfiles。
 - 正常启动时由 `use-package` 安装所需包，首次启动需要联网。机器专属设置保存在本机的 `custom-local.el`。修改配置后可运行 `M-x my-reload-config`。
 - `M-g r` 需要可选的 ripgrep。Eglot 按项目使用已安装的语言服务器。
 
+### M-x shell
+
+从 TRAMP 目录（如 `/sshx:limadev:~/`）运行 `M-x shell`，选择远端 `/bin/zsh`。远端也需要加载本仓库的 Zsh 配置。Comint 中关闭 ZLE，单行彩色提示符依次显示路径、主机、Git 状态、虚拟环境和退出状态。
+
+| shell-mode 快捷键 | 操作 |
+| --- | --- |
+| M-s | 给当前输入加 sudo 前缀 |
+| M-l | 在另一窗口用 Dired 浏览当前目录 |
+| M-p | 用 View 模式浏览上一条命令的输出，按 q 退出。历史上一条改用 C-↑ |
+| M-e | 单独编辑当前输入，C-c C-c 放回命令行但不执行，C-c C-k 取消 |
+
 [MIT License](LICENSE)

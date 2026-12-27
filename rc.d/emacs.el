@@ -132,4 +132,5 @@
 
 (let ((dir (file-name-directory load-file-name)))
   (load-file (expand-file-name "emacs-packages.el" dir))
+  (load-file (expand-file-name "emacs-shell.el" dir))
   (load-file (expand-file-name "emacs-editing.el" dir)))

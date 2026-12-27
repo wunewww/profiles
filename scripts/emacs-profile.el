@@ -3,7 +3,8 @@
 (when (version< emacs-version "30.1")
   (error "Emacs 30.1 or newer is required"))
 
-(dolist (file '("rc.d/emacs.el" "rc.d/emacs-packages.el" "rc.d/emacs-editing.el"))
+(dolist (file '("rc.d/emacs.el" "rc.d/emacs-packages.el" "rc.d/emacs-shell.el"
+                "rc.d/emacs-editing.el"))
   (with-temp-buffer
     (insert-file-contents file)
     (emacs-lisp-mode)
