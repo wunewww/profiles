@@ -88,9 +88,26 @@
 ;; (global-set-key (kbd "C-x M-;") #'comment-line) ;; 把 comment-line 绑定到 C-x M-;
 (global-set-key (kbd "C-;") #'comment-line)
 
-;; <C-c SPC> to set-mark-command for the compability of WINDOWS input method
+;; 给输入法留出 C-SPC。C-u C-, 使用 Emacs 原生的标记回跳。
 (global-unset-key (kbd "C-SPC"))
-(global-set-key (kbd "C-c SPC") #'set-mark-command)
+(keymap-global-set "C-," #'set-mark-command)
+
+(defun my-next-mark (arg)
+  "With a prefix argument, move forward in the local mark ring."
+  (interactive "P")
+  (unless arg
+    (user-error "Use C-u C-. to jump to the next mark"))
+  (unless (and (mark t) mark-ring)
+    (user-error "No other mark in this buffer"))
+  ;; 回跳后，刚访问的标记在环尾。反向旋转一步，让下一次回跳能原路返回。
+  (when (= (point) (car (last mark-ring)))
+    (setq mark-ring (nreverse mark-ring))
+    (pop-mark)
+    (setq mark-ring (nreverse mark-ring)))
+  (goto-char (car (last mark-ring)))
+  (deactivate-mark))
+
+(keymap-global-set "C-." #'my-next-mark)
 
 ;; ===== JSON / TOML / YAML =====
 (use-package json-mode
