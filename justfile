@@ -29,11 +29,22 @@ oh-my-zsh mode="check": zsh git
         echo "未安装 Oh My Zsh，运行 just install 时将自动安装"
     fi
 
-# 只检查，不修改本机配置
-check: oh-my-zsh
+# 只读检查 Lisp，安装时写入入口。第三方包由 Emacs 启动时安装。
+emacs mode="check":
+    #!/bin/sh
+    set -eu
+    editor_bin="${EMACS:-emacs}"
+    if ! command -v "$editor_bin" >/dev/null; then
+        echo "未找到 $editor_bin，跳过 Emacs 配置"
+        exit 0
+    fi
+    PROFILE_MODE={{quote(mode)}} "$editor_bin" -Q --batch -l scripts/emacs-profile.el
 
-# 将项目配置引入本机 .zshrc
-install: (oh-my-zsh "install")
+# 只检查，不修改本机配置
+check: oh-my-zsh emacs
+
+# 安装 Emacs 和 Zsh 配置
+install: (oh-my-zsh "install") (emacs "install")
     #!/usr/bin/env zsh
     set -eu
     target=${ZDOTDIR:-$HOME}/.zshrc
@@ -51,3 +62,4 @@ install: (oh-my-zsh "install")
     [[ ! -s $target ]] || print >> "$target"
     print -r -- "$line" >> "$target"
     print -r -- "已更新 $target"
+
