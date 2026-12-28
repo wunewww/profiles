@@ -89,6 +89,7 @@
 (global-set-key (kbd "C-;") #'comment-line)
 
 ;; 给输入法留出 C-SPC。C-u C-, 使用 Emacs 原生的标记回跳。
+;; 用 C-u C-, 向前跳转，C-u C-. 向后跳转
 (global-unset-key (kbd "C-SPC"))
 (keymap-global-set "C-," #'set-mark-command)
 
