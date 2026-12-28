@@ -39,7 +39,10 @@
     :ensure t
     :commands (vterm vterm-other-window)))
 
-;; 两个平台均可使用内置 M-x eshell 或 M-x shell。
+;; ===== Eshell =====
+;; 只调整历史记录，保留原生键位和提示符。
+(setq eshell-history-size 10000
+      eshell-hist-ignoredups t)
 
 ;; ===== emacs package =====
 ;; Emacs minibuffer configurations.
