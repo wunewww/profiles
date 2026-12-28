@@ -7,7 +7,15 @@ else
 fi
 
 export ZSH="$HOME/.oh-my-zsh"
-plugins=(git virtualenv)
+
+# Show slow commands in gray, then restore the default foreground color.
+TIMER_THRESHOLD=1
+TIMER_PRECISION=1
+# timer counts escape bytes as columns. Move right by their total length
+# (6 for the cursor move and 5 for each color change) to keep right alignment.
+TIMER_FORMAT=$'\e[16C\e[90m[%d]\e[39m'
+
+plugins=(git virtualenv timer)
 source "$ZSH/oh-my-zsh.sh"
 
 # Custom prompt
