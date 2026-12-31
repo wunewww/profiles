@@ -13,7 +13,9 @@ just install
 
 安装会在 `~/.zshrc` 末尾追加一行 `source`，指向项目内 [rc.d/rc.zsh](../rc.d/rc.zsh) 的绝对路径。如果已导出 `ZDOTDIR`，则使用该目录下的 `.zshrc`。重复运行会跳过已写入的行。
 
-新开终端即可生效。移动项目或卸载前，先从 `.zshrc` 删除对应的 `source` 行。
+`just install` 会在缺失或为空的普通 `.zlogin` 中引入 [登录问候](../rc.d/login.zsh)，同样遵循 `ZDOTDIR`。已有内容或符号链接会保留。迁移时，将原问候代码替换为 `source /绝对路径/profiles/rc.d/login.zsh`。交互式登录时，`cowsay` 和 `lolcat` 展示 [Python 脚本](../bin/last_login_time.py) 从 macOS `last --libxo json` 读取的登录信息，无需复制脚本。
+
+新开终端即可生效。移动项目或卸载前，先从 `.zshrc` 和 `.zlogin` 删除对应的 `source` 行。
 
 ## 提示符与快捷键
 
